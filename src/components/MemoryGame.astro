@@ -1,0 +1,307 @@
+---
+// Mini juego de memoria para demostrar interactividad
+---
+
+<div class="memory-game-container">
+  <div class="game-header">
+    <h3>🧩 Desafío de Memoria Cuántica</h3>
+    <div class="game-stats">
+      <span>Puntuación: <span id="score">0</span></span>
+      <span>Movimientos: <span id="moves">0</span></span>
+    </div>
+  </div>
+  
+  <div class="memory-grid" id="memoryGrid">
+    <!-- Las cartas se generarán dinámicamente -->
+  </div>
+  
+  <div class="game-controls">
+    <button class="btn-game" id="resetGame">Reiniciar Misión</button>
+    <button class="btn-game" id="newGame">Nueva Configuración</button>
+  </div>
+</div>
+
+<style>
+  .memory-game-container {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid #00ffff;
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem 0;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .game-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .game-header h3 {
+    color: #00ffff;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .game-stats {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.9rem;
+    color: #ccc;
+  }
+
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 1.5rem;
+  }
+
+  .memory-card {
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #1a1a2e, #16213e);
+    border: 2px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .memory-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .memory-card:hover::before {
+    opacity: 1;
+  }
+
+  .memory-card.flipped {
+    background: linear-gradient(45deg, #00ffff, #0066cc);
+    border-color: #00ffff;
+    transform: rotateY(180deg);
+    color: #000;
+  }
+
+  .memory-card.matched {
+    background: linear-gradient(45deg, #00ff00, #008800);
+    border-color: #00ff00;
+    cursor: default;
+  }
+
+  .memory-card.wrong {
+    background: linear-gradient(45deg, #ff4444, #cc0000);
+    border-color: #ff4444;
+    animation: shake 0.5s ease-in-out;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .game-controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .btn-game {
+    background: transparent;
+    color: #00ffff;
+    border: 1px solid #00ffff;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+  }
+
+  .btn-game:hover {
+    background: #00ffff;
+    color: #000;
+  }
+</style>
+
+<script>
+  class MemoryGame {
+    constructor() {
+      this.symbols = ['🔮', '⚡', '🌌', '🔥', '❄️', '⭐', '💎', '🌟'];
+      this.cards = [];
+      this.flippedCards = [];
+      this.matchedPairs = 0;
+      this.moves = 0;
+      this.score = 0;
+      this.isProcessing = false;
+      
+      this.init();
+    }
+    
+    init() {
+      this.createCards();
+      this.renderGame();
+      this.bindEvents();
+    }
+    
+    createCards() {
+      // Crear pares de cartas
+      this.cards = [];
+      const symbols = this.symbols.slice(0, 8); // Usar 8 símbolos para 16 cartas
+      
+      symbols.forEach(symbol => {
+        this.cards.push({ symbol, id: Math.random(), flipped: false, matched: false });
+        this.cards.push({ symbol, id: Math.random(), flipped: false, matched: false });
+      });
+      
+      // Mezclar las cartas
+      this.shuffleArray(this.cards);
+    }
+    
+    shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+    
+    renderGame() {
+      const grid = document.getElementById('memoryGrid');
+      grid.innerHTML = '';
+      
+      this.cards.forEach((card, index) => {
+        const cardElement = document.createElement('div');
+        cardElement.className = 'memory-card';
+        cardElement.dataset.index = index;
+        
+        if (card.flipped || card.matched) {
+          cardElement.textContent = card.symbol;
+          cardElement.classList.add('flipped');
+        } else {
+          cardElement.textContent = '?';
+        }
+        
+        if (card.matched) {
+          cardElement.classList.add('matched');
+        }
+        
+        grid.appendChild(cardElement);
+      });
+      
+      // Actualizar estadísticas
+      document.getElementById('score').textContent = this.score;
+      document.getElementById('moves').textContent = this.moves;
+    }
+    
+    bindEvents() {
+      const grid = document.getElementById('memoryGrid');
+      const resetBtn = document.getElementById('resetGame');
+      const newGameBtn = document.getElementById('newGame');
+      
+      grid.addEventListener('click', (e) => {
+        if (e.target.classList.contains('memory-card')) {
+          this.flipCard(parseInt(e.target.dataset.index));
+        }
+      });
+      
+      resetBtn.addEventListener('click', () => this.resetGame());
+      newGameBtn.addEventListener('click', () => this.newGame());
+    }
+    
+    flipCard(index) {
+      if (this.isProcessing || this.cards[index].flipped || this.cards[index].matched) {
+        return;
+      }
+      
+      this.cards[index].flipped = true;
+      this.flippedCards.push(index);
+      this.renderGame();
+      
+      if (this.flippedCards.length === 2) {
+        this.moves++;
+        this.isProcessing = true;
+        
+        setTimeout(() => {
+          this.checkMatch();
+        }, 1000);
+      }
+    }
+    
+    checkMatch() {
+      const [first, second] = this.flippedCards;
+      const firstCard = this.cards[first];
+      const secondCard = this.cards[second];
+      
+      if (firstCard.symbol === secondCard.symbol) {
+        // ¡Coincidencia!
+        firstCard.matched = true;
+        secondCard.matched = true;
+        this.matchedPairs++;
+        this.score += 100;
+        
+        if (this.matchedPairs === 8) {
+          setTimeout(() => {
+            alert('🎉 ¡Felicitaciones! Has completado el desafío cuántico!');
+          }, 500);
+        }
+      } else {
+        // No coinciden
+        firstCard.flipped = false;
+        secondCard.flipped = false;
+        
+        // Efecto visual de error
+        const cardElements = document.querySelectorAll('.memory-card');
+        cardElements[first].classList.add('wrong');
+        cardElements[second].classList.add('wrong');
+        
+        setTimeout(() => {
+          cardElements[first].classList.remove('wrong');
+          cardElements[second].classList.remove('wrong');
+        }, 500);
+      }
+      
+      this.flippedCards = [];
+      this.isProcessing = false;
+      this.renderGame();
+    }
+    
+    resetGame() {
+      this.flippedCards = [];
+      this.matchedPairs = 0;
+      this.moves = 0;
+      this.score = 0;
+      this.isProcessing = false;
+      
+      this.cards.forEach(card => {
+        card.flipped = false;
+        card.matched = false;
+      });
+      
+      this.renderGame();
+    }
+    
+    newGame() {
+      this.resetGame();
+      this.createCards();
+      this.renderGame();
+    }
+  }
+  
+  // Inicializar el juego cuando el DOM esté listo
+  document.addEventListener('DOMContentLoaded', function() {
+    new MemoryGame();
+  });
+</script>

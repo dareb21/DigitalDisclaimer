@@ -1,0 +1,593 @@
+---
+// EvolvedEscape - Un componente principal para la experiencia de escape room
+import Particles from './Particles.astro';
+import MemoryGame from './MemoryGame.astro';
+---
+
+<div class="evolved-container">
+  <Particles />
+  <div class="background-grid"></div>
+  
+  <header class="evolved-header">
+    <div class="logo-container">
+      <div class="logo-text">
+        <span class="evolved">EVOLVED</span>
+        <span class="escape">ESCAPE</span>
+      </div>
+      <div class="logo-subtitle">Digital Reality Experience</div>
+    </div>
+  </header>
+
+  <main class="evolved-main">
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="main-title">
+          <span class="title-line">Descifra el</span>
+          <span class="title-line highlight">Futuro</span>
+        </h1>
+        <p class="hero-description">
+          Sumérgete en una experiencia de escape room digital donde la tecnología 
+          y los enigmas se fusionan en una aventura sin precedentes.
+        </p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary" id="startGame">Iniciar Misión</button>
+          <button class="btn btn-secondary" id="learnMore">Explorar</button>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="floating-cubes">
+          <div class="cube cube-1"></div>
+          <div class="cube cube-2"></div>
+          <div class="cube cube-3"></div>
+          <div class="cube cube-4"></div>
+        </div>
+        <div class="central-orb"></div>
+      </div>
+    </section>
+
+    <section class="features-section">
+      <div class="feature-cards">
+        <div class="feature-card" data-feature="puzzles">
+          <div class="feature-icon">🧩</div>
+          <h3>Enigmas Avanzados</h3>
+          <p>Resuelve puzzles complejos que desafiarán tu lógica y creatividad.</p>
+        </div>
+        
+        <div class="feature-card" data-feature="tech">
+          <div class="feature-icon">⚡</div>
+          <h3>Tecnología Futurista</h3>
+          <p>Utiliza herramientas digitales avanzadas para escapar del laberinto.</p>
+        </div>
+        
+        <div class="feature-card" data-feature="immersion">
+          <div class="feature-icon">🌌</div>
+          <h3>Inmersión Total</h3>
+          <p>Vive una experiencia completamente envolvente en realidad digital.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="terminal-section">
+      <div class="terminal">
+        <div class="terminal-header">
+          <span class="terminal-title">SISTEMA_ESCAPE.exe</span>
+          <div class="terminal-controls">
+            <span class="control minimize"></span>
+            <span class="control maximize"></span>
+            <span class="control close"></span>
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="terminal-line">
+            <span class="prompt">root@evolved-escape:~$</span>
+            <span class="command" id="typewriter-text"></span>
+            <span class="cursor">█</span>
+          </div>
+          <div class="terminal-output" id="terminal-output">
+            <div class="output-line success">✓ Sistema inicializado</div>
+            <div class="output-line">» Cargando módulos de escape...</div>
+            <div class="output-line warning">⚠ Detectando patrones anómalos</div>
+            <div class="output-line">» Preparando entorno virtual</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="game-section">
+      <MemoryGame />
+    </section>
+  </main>
+
+  <footer class="evolved-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Evolved Escape - Una experiencia digital inmersiva</p>
+      <div class="social-links">
+        <a href="#" class="social-link">GitHub</a>
+        <a href="#" class="social-link">Discord</a>
+        <a href="#" class="social-link">Twitter</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .evolved-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    color: #ffffff;
+    font-family: 'Courier New', monospace;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .background-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridFloat 20s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  @keyframes gridFloat {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-25px, -25px); }
+  }
+
+  .evolved-header {
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .logo-container {
+    display: inline-block;
+  }
+
+  .logo-text {
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .evolved {
+    color: #00ffff;
+    text-shadow: 0 0 20px #00ffff;
+  }
+
+  .escape {
+    color: #ff6b6b;
+    text-shadow: 0 0 20px #ff6b6b;
+  }
+
+  .logo-subtitle {
+    font-size: 0.9rem;
+    color: #888;
+    letter-spacing: 0.2rem;
+    text-transform: uppercase;
+  }
+
+  .evolved-main {
+    position: relative;
+    z-index: 10;
+    padding: 0 2rem;
+  }
+
+  .hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 70vh;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    space-y: 2rem;
+  }
+
+  .main-title {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .title-line {
+    display: block;
+  }
+
+  .highlight {
+    background: linear-gradient(45deg, #00ffff, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { filter: brightness(1); }
+    to { filter: brightness(1.3); }
+  }
+
+  .hero-description {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(45deg, #00ffff, #0066cc);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(0, 255, 255, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 255, 0.5);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #00ffff;
+    border: 2px solid #00ffff;
+  }
+
+  .btn-secondary:hover {
+    background: #00ffff;
+    color: #000;
+  }
+
+  .hero-visual {
+    position: relative;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .floating-cubes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .cube {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #00ffff, #ff6b6b);
+    border-radius: 8px;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .cube-1 {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+  }
+
+  .cube-2 {
+    top: 20%;
+    right: 20%;
+    animation-delay: 1.5s;
+  }
+
+  .cube-3 {
+    bottom: 30%;
+    left: 10%;
+    animation-delay: 3s;
+  }
+
+  .cube-4 {
+    bottom: 10%;
+    right: 30%;
+    animation-delay: 4.5s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+
+  .central-orb {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #00ffff, #0066cc);
+    box-shadow: 
+      0 0 40px #00ffff,
+      inset 0 0 40px rgba(255, 255, 255, 0.2);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .features-section {
+    margin: 6rem 0;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .feature-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #00ffff;
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+  }
+
+  .feature-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h3 {
+    color: #00ffff;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .feature-card p {
+    color: #ccc;
+    line-height: 1.6;
+  }
+
+  .terminal-section {
+    margin: 4rem 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .game-section {
+    margin: 4rem 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .terminal {
+    background: #0a0a0a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 600px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .terminal-header {
+    background: #1a1a1a;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .terminal-title {
+    color: #fff;
+    font-size: 0.9rem;
+  }
+
+  .terminal-controls {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .control {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .minimize { background: #ffbd2e; }
+  .maximize { background: #28ca42; }
+  .close { background: #ff5f56; }
+
+  .terminal-body {
+    padding: 1rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+  }
+
+  .terminal-line {
+    margin-bottom: 0.5rem;
+  }
+
+  .prompt {
+    color: #00ff00;
+  }
+
+  .command {
+    color: #fff;
+  }
+
+  .cursor {
+    color: #00ffff;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .terminal-output {
+    margin-top: 1rem;
+  }
+
+  .output-line {
+    margin-bottom: 0.3rem;
+    color: #ccc;
+  }
+
+  .output-line.success {
+    color: #00ff00;
+  }
+
+  .output-line.warning {
+    color: #ffaa00;
+  }
+
+  .evolved-footer {
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(0, 255, 255, 0.3);
+    margin-top: 4rem;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    color: #00ffff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .social-link:hover {
+    color: #ff6b6b;
+  }
+
+  @media (max-width: 768px) {
+    .hero-section {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .main-title {
+      font-size: 2.5rem;
+    }
+
+    .logo-text {
+      font-size: 2rem;
+    }
+
+    .footer-content {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script>
+  // Efecto de escritura en el terminal
+  const commands = [
+    "initializing quantum_escape_protocol...",
+    "loading neural_pattern_recognition...",
+    "establishing secure_connection...",
+    "ready for mission_parameters..."
+  ];
+  
+  let currentCommand = 0;
+  let currentChar = 0;
+  
+  function typeWriter() {
+    const textElement = document.getElementById('typewriter-text');
+    const currentText = commands[currentCommand];
+    
+    if (currentChar < currentText.length) {
+      textElement.textContent = currentText.substring(0, currentChar + 1);
+      currentChar++;
+      setTimeout(typeWriter, 100);
+    } else {
+      setTimeout(() => {
+        currentCommand = (currentCommand + 1) % commands.length;
+        currentChar = 0;
+        typeWriter();
+      }, 2000);
+    }
+  }
+  
+  // Iniciar el efecto de escritura cuando la página carga
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(typeWriter, 1000);
+    
+    // Agregar interactividad a los botones
+    const startBtn = document.getElementById('startGame');
+    const learnBtn = document.getElementById('learnMore');
+    
+    startBtn?.addEventListener('click', function() {
+      alert('🚀 ¡Misión iniciada! Preparando el entorno virtual...');
+    });
+    
+    learnBtn?.addEventListener('click', function() {
+      alert('🌟 Explorando las profundidades del futuro digital...');
+    });
+    
+    // Efecto hover para las tarjetas de características
+    const featureCards = document.querySelectorAll('.feature-card');
+    featureCards.forEach(card => {
+      card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-10px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(-5px) scale(1)';
+      });
+    });
+  });
+</script>

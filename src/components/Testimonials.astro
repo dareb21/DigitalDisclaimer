@@ -1,0 +1,270 @@
+---
+// Componente de testimonios para la Fundación Canaan
+---
+
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Testimonios que inspiran</h2>
+      <p>Ellos ya confiaron, mira sus resultados</p>
+    </div>
+    
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <div class="quote-icon">"</div>
+          <p class="testimonial-text">
+            "Gracias a DigitalDisclaimer tuve clientes que llegaron de otras ciudades solo 
+    para venir a mi negocio. Antes solo lograba vender dentro de San Pedro, pero ahora 
+    mi alcance es mucho mayor. Me cambió la forma de ver mi emprendimiento."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div class="author-info">
+              <div class="author-name">Katherine Garcia</div>
+              <div class="author-role">Dueña de Trendygirls</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <div class="quote-icon">"</div>
+          <p class="testimonial-text">
+            "Mi presencia en línea me ha dado un nuevo respiro a mi local. Ahora solo veo 
+    cómo llegan las ventas sin necesidad de estar interactuando con cada cliente. 
+    DigitalDisclaimer hizo posible que mi negocio creciera de una manera que nunca 
+    imaginé."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨</div>
+            <div class="author-info">
+              <div class="author-name">Juan Carlos Sabillon</div>
+              <div class="author-role">Propietario de TechValley</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-content">
+          <div class="quote-icon">"</div>
+          <p class="testimonial-text">
+            "Con poco presupuesto, DigitalDisclaimer me ayudó a posicionar mi negocio en línea.
+            Ahora el interes por mis productos ha crecido mucho."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩</div>
+            <div class="author-info">
+              <div class="author-name">Miriam Meza</div>
+              <div class="author-role">Dueña de Joyeria MiOz</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-stats">
+      <div class="stat-highlight">
+        <div class="stat-number">98%</div>
+        <div class="stat-description">de satisfacción entre beneficiarios</div>
+      </div>
+      <div class="stat-highlight">
+        <div class="stat-number">0 intermediarios</div>
+        <div class="stat-description">trabajamos contigo sin terceros</div>
+      </div>
+      <div class="stat-highlight">
+        <div class="stat-number">+5</div>
+        <div class="stat-description">años de experiencia</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    padding: 6rem 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.5rem;
+    color: #1e40af;
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .section-header p {
+    font-size: 1.2rem;
+    color: #6b7280;
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .testimonial-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1e40af, #dc2626, #fbbf24);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  .quote-icon {
+    font-size: 3rem;
+    color: #fbbf24;
+    font-family: Georgia, serif;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #374151;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .author-avatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .author-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .author-name {
+    font-weight: 600;
+    color: #1e40af;
+    font-size: 1.1rem;
+  }
+
+  .author-role {
+    color: #6b7280;
+    font-size: 0.9rem;
+  }
+
+  .testimonial-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    background: #ffffff;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .stat-highlight {
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .stat-highlight .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #dc2626;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .stat-highlight .stat-description {
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .testimonials-section {
+      padding: 3rem 0;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+    }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .testimonial-stats {
+      grid-template-columns: 1fr;
+      padding: 2rem;
+    }
+
+    .stat-highlight .stat-number {
+      font-size: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .testimonial-card {
+      padding: 1.5rem;
+    }
+
+    .quote-icon {
+      font-size: 2rem;
+    }
+
+    .testimonial-text {
+      font-size: 1rem;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      font-size: 1.2rem;
+    }
+  }
+</style>
